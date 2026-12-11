@@ -11,6 +11,17 @@ local autoformat = {
   end,
 }
 
+-- Host while running in an ssh session, lualine hides the default statusline
+-- that shows it since 0.13
+local ssh_host = {
+  function()
+    return "󰣀 " .. vim.uv.os_gethostname()
+  end,
+  cond = function()
+    return vim.env.SSH_CONNECTION ~= nil
+  end,
+}
+
 -- lualine: https://github.com/nvim-lualine/lualine.nvim
 return {
   "nvim-lualine/lualine.nvim",
@@ -25,7 +36,7 @@ return {
         -- section_separators = { left = "", right = "" },
       },
       sections = {
-        lualine_x = { autoformat, "encoding", "fileformat", "filetype" },
+        lualine_x = { ssh_host, autoformat, "encoding", "fileformat", "filetype" },
       },
     })
   end,
