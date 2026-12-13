@@ -175,6 +175,13 @@ M.by_ft = {
     linters = {},
     formatters = {}, -- taplo formats via LSP (conform lsp_format = "fallback")
   },
+  nix = {
+    install = "system", -- nixd isn't in mason, mason's nixfmt is linux only
+    parsers = { "nix" },
+    lsp = { "nixd" },
+    linters = {}, -- provided by lsp
+    formatters = { "nixfmt" },
+  },
 }
 
 -- Treesitter parsers the config uses everywhere (help, queries, git, markdown

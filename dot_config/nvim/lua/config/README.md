@@ -179,6 +179,7 @@ Then `chezmoi apply`. Use the keys from the table below (`c` also covers
 | yaml | yamlls (kubernetes schema) | - | prettier | mason |
 | json | jsonls | - | prettier | mason |
 | toml | taplo | - | taplo via LSP | mason |
+| nix | nixd | - | nixfmt | system (nix) |
 | markdown | marksman | - | prettier | mason |
 | sh | bashls (+ shellcheck) | - | shfmt | mason |
 | dockerfile, compose | docker_language_server | hadolint | - | mason |
@@ -195,5 +196,8 @@ Notes:
 - yamlls applies the kubernetes schema to `k8s/`, `kubernetes/`,
   `manifests/` and `*.k8s.yaml`; other files can use a modeline:
   `# yaml-language-server: $schema=<url>`
+- nix tools come from nix itself, e.g.
+  `nix profile install nixpkgs#nixd nixpkgs#nixfmt`; nixd also reports
+  unused bindings and anti-patterns, so there is no extra linter
 - formatting without a formatter entry falls back to the LSP
   (`lsp_format = "fallback"`)
