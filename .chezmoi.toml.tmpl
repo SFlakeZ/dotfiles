@@ -16,3 +16,6 @@
 {{- if hasKey . "nvim_languages" }}
     nvim_languages = {{ .nvim_languages | toToml }}
 {{- end }}
+{{- if hasKey . "nvim_mason" }}
+    nvim_mason = {{ .nvim_mason | toToml }}
+{{- end }}

@@ -1,6 +1,7 @@
 local utils = require("core.utils")
 local lsp_servers = utils.lsp_servers()
 local mason_servers = utils.mason_lsp_servers()
+local base_servers = utils.base_lsp_servers()
 
 -- nvim-lspconfig: https://github.com/neovim/nvim-lspconfig
 return {
@@ -73,15 +74,23 @@ return {
       },
     })
 
-    -- servers not installed by mason (ruby_lsp, gopls, ...) are skipped when
-    -- missing, otherwise every matching buffer shows a spawn error.
+    -- servers not installed by mason (ruby_lsp, gopls, nix develop, ...) are
+    -- skipped when missing, otherwise every matching buffer shows a spawn error.
     -- Servers with a function as cmd need their binary listed here.
-    local executables = { ruby_lsp = "ruby-lsp" }
+    local executables = {
+      cssls = "vscode-css-language-server",
+      html = "vscode-html-language-server",
+      jdtls = "jdtls",
+      jsonls = "vscode-json-language-server",
+      ruby_lsp = "ruby-lsp",
+      tailwindcss = "tailwindcss-language-server",
+      yamlls = "yaml-language-server",
+    }
     for _, server in ipairs(lsp_servers) do
       local cmd = vim.lsp.config[server] and vim.lsp.config[server].cmd
       local bin = executables[server] or (type(cmd) == "table" and cmd[1])
-      local missing = bin and vim.fn.executable(bin) == 0
-      if vim.tbl_contains(mason_servers, server) or not missing then
+      local found = not bin or utils.on_path(bin, vim.tbl_contains(base_servers, server))
+      if vim.tbl_contains(mason_servers, server) or found then
         vim.lsp.enable(server)
       end
     end

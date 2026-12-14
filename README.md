@@ -57,6 +57,7 @@ Per machine overrides in `~/.config/chezmoi/chezmoi.toml`, kept on re-init:
     extra = ["zed"]                            # components on top of the pack
     skip = ["tmux"]                            # components to leave out
     nvim_languages = ["lua", "python", "sh"]   # replaces the pack's languages
+    nvim_mason = false                         # nvim tools only from PATH (default off on NixOS)
 ```
 
 Available nvim languages are listed in
@@ -70,7 +71,7 @@ chezmoi does not delete files that become ignored, remove them by hand.
 chezmoi ignored                                  # targets left out on this machine
 chezmoi execute-template < .chezmoiignore        # rendered ignore file with reasons
 chezmoi diff                                     # what apply would change
-chezmoi data | jq '{pack, extra, skip, nvim_languages}'
+chezmoi data | jq '{pack, extra, skip, nvim_languages, nvim_mason}'
 ```
 
 ### Structure:
@@ -101,5 +102,5 @@ chezmoi data | jq '{pack, extra, skip, nvim_languages}'
 
 A [template in chezmoi](https://www.chezmoi.io/user-guide/templating/) allows us to use variables and functions<br>
 to modify file content based on variables in `chezmoi data`. The git config uses
-`git_user_name` and `git_user_email`, nvim's `lua/config/languages.lua` uses
-`nvim_languages`.
+`git_user_name` and `git_user_email`, nvim's `lua/config/machine.lua` uses
+`nvim_languages` and `nvim_mason`.
