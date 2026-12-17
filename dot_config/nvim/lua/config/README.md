@@ -180,7 +180,7 @@ Then `chezmoi apply`. Use the keys from the table below (`c` also covers
 | vue | vue_ls, vtsls, emmet_language_server, tailwindcss | eslint_d | prettier | mason |
 | yaml | yamlls (kubernetes schema) | - | prettier | mason |
 | json | jsonls | - | prettier | mason |
-| toml | taplo | - | taplo via LSP | mason |
+| toml | tombi | - | tombi via LSP | mason |
 | nix | nixd | - | nixfmt | system (nix) |
 | markdown | marksman | - | prettier | mason |
 | sh | bashls (+ shellcheck) | - | shfmt | mason |

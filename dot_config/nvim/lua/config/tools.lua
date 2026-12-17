@@ -171,9 +171,9 @@ M.by_ft = {
   toml = {
     install = "mason",
     parsers = { "toml" },
-    lsp = { "taplo" },
+    lsp = { "tombi" },
     linters = {},
-    formatters = {}, -- taplo formats via LSP (conform lsp_format = "fallback")
+    formatters = {}, -- tombi formats via LSP (conform lsp_format = "fallback")
   },
   nix = {
     install = "system", -- nixd isn't in mason, mason's nixfmt is linux only
