@@ -43,7 +43,7 @@ automatically-unhide-macos-hidden-apps = false
 # This config version is only available since 'config-version = 2'
 # Fallback value (if you omit the key): persistent-workspaces = []
 persistent-workspaces = [
-    "1", "2", "3", "4", "5", "6", "7", "8", "9"
+    "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"
 ]
 
 # A callback that runs every time binding mode changes
@@ -95,15 +95,26 @@ on-mode-changed = []
 
     # All possible commands: https://nikitabobko.github.io/AeroSpace/commands
 
-    # See: https://nikitabobko.github.io/AeroSpace/commands#exec-and-forget
-    # You can uncomment the following lines to open up terminal with alt + enter shortcut
-    # (like in i3)
-    # alt-enter = '''exec-and-forget osascript -e '
-    # tell application "Terminal"
-    #     do script
-    #     activate
-    # end tell'
-    # '''
+    # Binds follow the Hyprland sample config with mainMod = ALT,
+    # plus vim keys, so both machines share the same muscle memory.
+
+    # Apps (Hyprland: Q terminal, E file manager)
+    # Ghostty: new window if running, else just start it
+    alt-q = '''exec-and-forget osascript -e '
+    if application "Ghostty" is running then
+        tell application "Ghostty" to activate
+        tell application "System Events" to keystroke "n" using command down
+    else
+        tell application "Ghostty" to activate
+    end if'
+    '''
+    alt-e = 'exec-and-forget open -a Finder'
+    # No alt-r launcher: Spotlight stays on the macOS default cmd-space
+
+    # Windows (Hyprland: C close, V toggle floating, F fullscreen)
+    alt-c = 'close'
+    alt-v = 'layout floating tiling'
+    alt-f = 'fullscreen'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#layout
     alt-slash = 'layout tiles horizontal vertical'
@@ -114,6 +125,10 @@ on-mode-changed = []
     alt-j = 'focus down'
     alt-k = 'focus up'
     alt-l = 'focus right'
+    alt-left = 'focus left'
+    alt-down = 'focus down'
+    alt-up = 'focus up'
+    alt-right = 'focus right'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#move
     alt-shift-h = 'move left'
@@ -135,6 +150,7 @@ on-mode-changed = []
     alt-7 = 'workspace 7'
     alt-8 = 'workspace 8'
     alt-9 = 'workspace 9'
+    alt-0 = 'workspace 10'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
     alt-shift-1 = 'move-node-to-workspace 1'
@@ -146,6 +162,7 @@ on-mode-changed = []
     alt-shift-7 = 'move-node-to-workspace 7'
     alt-shift-8 = 'move-node-to-workspace 8'
     alt-shift-9 = 'move-node-to-workspace 9'
+    alt-shift-0 = 'move-node-to-workspace 10'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
     alt-tab = 'workspace-back-and-forth'
@@ -155,12 +172,15 @@ on-mode-changed = []
     # See: https://nikitabobko.github.io/AeroSpace/commands#mode
     alt-shift-semicolon = 'mode service'
 
+    # Pause AeroSpace (e.g. so alt binds reach Hyprland in a UTM VM), press again to resume
+    # See: https://nikitabobko.github.io/AeroSpace/commands#enable
+    alt-shift-p = 'enable toggle'
+
 # 'service' binding mode declaration.
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
 [mode.service.binding]
     esc = ['reload-config', 'mode main']
     r = ['flatten-workspace-tree', 'mode main'] # reset layout
-    f = ['layout floating tiling', 'mode main'] # Toggle between floating and tiling layout
     backspace = ['close-all-windows-but-current', 'mode main']
 
     # sticky is not yet supported https://github.com/nikitabobko/AeroSpace/issues/2
