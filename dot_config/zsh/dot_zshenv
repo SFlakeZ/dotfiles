@@ -1,0 +1,20 @@
+# Read by every zsh, also scripts: keep it to environment variables
+
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
+export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
+
+source "$ZDOTDIR/path.zsh"
+
+if (( $+commands[nvim] )); then
+  export EDITOR=nvim
+else
+  export EDITOR=vi
+fi
+export VISUAL=$EDITOR
+
+export STARSHIP_CONFIG="$XDG_CONFIG_HOME/starship/starship.toml"
+
+# macOS Terminal.app keeps its own per-session history, which breaks share_history
+export SHELL_SESSIONS_DISABLE=1

@@ -2,11 +2,11 @@
 # The pack is chosen on 'chezmoi init', see README.md
 
 [packs.minimal]
-components = ["git", "tmux", "nvim"]
+components = ["git", "zsh", "tmux", "nvim"]
 nvim_languages = []
 
 [packs.standard]
-components = ["git", "tmux", "nvim", "aerospace", "starship"]
+components = ["git", "zsh", "tmux", "nvim", "aerospace", "starship"]
 nvim_languages = ["lua"]
 
 # A component is applied when it is in the pack or in 'extra', not listed in 'skip',
@@ -16,6 +16,10 @@ nvim_languages = ["lua"]
 [components.git]
 paths = [".config/git"]
 requires = ["git"]
+
+[components.zsh]
+paths = [".config/zsh", ".zshenv"]
+requires = ["zsh"]
 
 [components.tmux]
 paths = [".config/tmux"]

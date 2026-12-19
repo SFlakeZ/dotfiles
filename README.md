@@ -4,6 +4,7 @@ My dotfiles are managed with [chezmoi](https://github.com/twpayne/chezmoi)!
 
 ### Currently included:
 - [git](https://git-scm.com) configuration
+- [zsh](./dot_config/zsh/README.md) configuration
 - [nvim](./dot_config/nvim/README.md) configuration
 - [tmux](./dot_config/tmux/README.md) configuration
 - [starship](https://starship.rs) prompt
@@ -36,8 +37,8 @@ Defined in [.chezmoidata/packs.toml](./.chezmoidata/packs.toml):
 
 | Pack | Components | nvim languages |
 |---|---|---|
-| `minimal` | git, tmux, nvim | none |
-| `standard` | git, tmux, nvim, aerospace, starship | lua |
+| `minimal` | git, zsh, tmux, nvim | none |
+| `standard` | git, zsh, tmux, nvim, aerospace, starship | lua |
 
 A component is only applied if its tools are installed, otherwise
 `chezmoi apply` prints a warning:
@@ -45,6 +46,7 @@ A component is only applied if its tools are installed, otherwise
 | Component | Requires |
 |---|---|
 | git | `git` |
+| zsh | `zsh` |
 | tmux | `tmux` |
 | nvim | `nvim`, `tree-sitter` |
 | starship | `starship` |
@@ -97,7 +99,9 @@ chezmoi data | jq '{pack, extra, skip, nvim_languages, nvim_mason}'
 │   ├── nvim
 │   ├── starship
 │   ├── tmux
+│   ├── zsh
 │   └── zed
+├── dot_zshenv                           points zsh to ~/.config/zsh
 ├── README.md
 └── THIRD_PARTY_NOTICES.md               licenses of bundled third party files
 ```

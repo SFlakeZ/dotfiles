@@ -1,0 +1,2 @@
+# Login shells: restore our PATH order after /etc/zprofile
+source "$ZDOTDIR/path.zsh"
