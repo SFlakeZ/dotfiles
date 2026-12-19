@@ -6,7 +6,7 @@ components = ["git", "tmux", "nvim"]
 nvim_languages = []
 
 [packs.standard]
-components = ["git", "tmux", "nvim", "aerospace"]
+components = ["git", "tmux", "nvim", "aerospace", "starship"]
 nvim_languages = ["lua"]
 
 # A component is applied when it is in the pack or in 'extra', not listed in 'skip',
@@ -24,6 +24,10 @@ requires = ["tmux"]
 [components.nvim]
 paths = [".config/nvim"]
 requires = ["nvim", "tree-sitter"]
+
+[components.starship]
+paths = [".config/starship"]
+requires = ["starship"]
 
 # not in a pack yet, add it per machine with extra = ["zed"]
 [components.zed]

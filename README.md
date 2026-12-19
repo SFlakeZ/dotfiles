@@ -6,6 +6,7 @@ My dotfiles are managed with [chezmoi](https://github.com/twpayne/chezmoi)!
 - [git](https://git-scm.com) configuration
 - [nvim](./dot_config/nvim/README.md) configuration
 - [tmux](./dot_config/tmux/README.md) configuration
+- [starship](https://starship.rs) prompt
 - [aerospace](https://github.com/nikitabobko/AeroSpace) configuration (macOS only)
 - [zed](https://zed.dev) settings (not in a pack yet)
 
@@ -36,7 +37,7 @@ Defined in [.chezmoidata/packs.toml](./.chezmoidata/packs.toml):
 | Pack | Components | nvim languages |
 |---|---|---|
 | `minimal` | git, tmux, nvim | none |
-| `standard` | git, tmux, nvim, aerospace | lua |
+| `standard` | git, tmux, nvim, aerospace, starship | lua |
 
 A component is only applied if its tools are installed, otherwise
 `chezmoi apply` prints a warning:
@@ -46,6 +47,7 @@ A component is only applied if its tools are installed, otherwise
 | git | `git` |
 | tmux | `tmux` |
 | nvim | `nvim`, `tree-sitter` |
+| starship | `starship` |
 | aerospace | macOS, `aerospace` |
 | zed | `zed` or `zeditor` |
 
@@ -93,9 +95,11 @@ chezmoi data | jq '{pack, extra, skip, nvim_languages, nvim_mason}'
 │   │   ├── ignore
 │   │   └── message
 │   ├── nvim
+│   ├── starship
 │   ├── tmux
 │   └── zed
-└── README.md
+├── README.md
+└── THIRD_PARTY_NOTICES.md               licenses of bundled third party files
 ```
 
 ### Templating
